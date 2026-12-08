@@ -39,15 +39,18 @@ class SessionAudio {
     const now = this.context.currentTime;
     gain.gain.cancelScheduledValues(now);
     gain.gain.setTargetAtTime(enabled ? volume : 0, now, .12);
+    if (!enabled) this.lastMusicLevel = undefined;
   }
 
   syncMusicToBreath(expansion) {
     if (!this.context || !this.tracks.music || !this.musicEnabled) return;
-    const level = this.tracks.music.volume * (.62 + .38 * expansion);
+    const level = this.tracks.music.volume * (.28 + .72 * expansion);
     if (this.lastMusicLevel !== undefined && Math.abs(level - this.lastMusicLevel) < .003) return;
     const now = this.context.currentTime;
-    this.tracks.music.gain.gain.cancelScheduledValues(now);
-    this.tracks.music.gain.gain.setTargetAtTime(level, now, .16);
+    const musicGain = this.tracks.music.gain.gain;
+    musicGain.cancelScheduledValues(now);
+    musicGain.setValueAtTime(Math.max(.0001, musicGain.value), now);
+    musicGain.linearRampToValueAtTime(level, now + .06);
     this.lastMusicLevel = level;
   }
 
