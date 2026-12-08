@@ -41,6 +41,7 @@ let elapsed = 0;
 let startedAt = 0;
 let frameId;
 let audioUpdate = 0;
+let lastBreathCue;
 
 function readBrowserProgress() {
   try {
@@ -151,6 +152,7 @@ function render(time) {
     show('phase-time', '');
     if (state !== 'paused') triangle.style.removeProperty('--breath');
     audio.syncMusicToBreath(0);
+    lastBreathCue = undefined;
     return;
   }
 
@@ -163,6 +165,11 @@ function render(time) {
   audio.syncMusicToBreath(expansion);
   show('phase', inhaling ? 'Breathe in' : 'Breathe out');
   const remaining = Math.ceil(inhaling ? inhale - position : inhale + exhale - position);
+  const breathCue = `${inhaling ? 'in' : 'out'}-${remaining}`;
+  if (breathCue !== lastBreathCue) {
+    audio.pulseBreathSecond(remaining, inhaling);
+    lastBreathCue = breathCue;
+  }
   show('phase-time', remaining + (remaining === 1 ? ' second' : ' seconds'));
 }
 

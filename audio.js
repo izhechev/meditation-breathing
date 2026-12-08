@@ -5,6 +5,7 @@ class SessionAudio {
   rainEnabled = false;
   musicEnabled = false;
   lastMusicLevel;
+  lastBreathPulse;
 
   async update({ rain, music }) {
     this.rainEnabled = rain;
@@ -40,6 +41,7 @@ class SessionAudio {
     gain.gain.cancelScheduledValues(now);
     gain.gain.setTargetAtTime(enabled ? volume : 0, now, .12);
     if (!enabled) this.lastMusicLevel = undefined;
+    if (!enabled) this.lastBreathPulse = undefined;
   }
 
   syncMusicToBreath(expansion) {
@@ -52,6 +54,23 @@ class SessionAudio {
     musicGain.setValueAtTime(Math.max(.0001, musicGain.value), now);
     musicGain.linearRampToValueAtTime(level, now + .06);
     this.lastMusicLevel = level;
+  }
+
+  pulseBreathSecond(second, inhaling) {
+    if (!this.context || !this.tracks.music || !this.musicEnabled) return;
+    const pulse = `${inhaling ? 'in' : 'out'}-${second}`;
+    if (pulse === this.lastBreathPulse) return;
+    this.lastBreathPulse = pulse;
+
+    const now = this.context.currentTime;
+    const musicGain = this.tracks.music.gain.gain;
+    const peak = this.tracks.music.volume * (inhaling ? .95 : .7);
+    const rest = this.tracks.music.volume * (inhaling ? .58 : .3);
+    musicGain.cancelScheduledValues(now);
+    musicGain.setValueAtTime(Math.max(.0001, musicGain.value), now);
+    musicGain.linearRampToValueAtTime(peak, now + .04);
+    musicGain.linearRampToValueAtTime(rest, now + .62);
+    this.lastMusicLevel = rest;
   }
 
   createTrack(buffer, volume) {
