@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef0fa">
+  <title>Meditation</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="audio.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <h1>Meditation</h1>
+      <p>Pick a rhythm and take a moment to breathe.</p>
+    </header>
+
+    <div class="layout">
+      <section class="practice" aria-label="Breathing session">
+        <div class="session-time">
+          <p id="time-label">Session remaining</p>
+          <p id="remaining" role="timer" aria-labelledby="time-label">1:00</p>
+        </div>
+        <div class="stage" aria-hidden="true"><div class="triangle"></div></div>
+        <div class="cue">
+          <p id="phase" role="status">Ready to breathe</p>
+          <p id="phase-time" role="timer" aria-label="Seconds left in this breath"></p>
+        </div>
+        <div class="controls">
+          <button id="toggle" type="button">Start</button>
+          <button id="reset" type="button" disabled>Reset</button>
+        </div>
+        <p class="hint" id="session-note" role="status">Breathe gently and follow the pace that feels comfortable.</p>
+      </section>
+
+      <aside class="settings" aria-label="Session settings and progress">
+        <section>
+          <h2><label for="method">Choose a session</label></h2>
+          <select id="method" aria-describedby="pattern">
+            <option value="casual">5–5 breathing</option>
+            <option value="meditation">Meditation (4–6)</option>
+            <optgroup label="Overthinking">
+              <option value="steady">Replaying a conversation</option>
+              <option value="exhale">Stuck in what-ifs</option>
+              <option value="ground">Lost in my thoughts</option>
+            </optgroup>
+          </select>
+          <p class="hint" id="pattern"></p>
+          <h2 class="duration-label"><label for="duration">Session length</label></h2>
+          <select id="duration"></select>
+        </section>
+
+        <fieldset>
+          <legend>Session audio</legend>
+          <label class="audio-option"><input id="rain" type="checkbox"> Soft rain</label>
+          <label class="audio-option"><input id="music" type="checkbox"> Ambient music</label>
+          <p class="hint" id="audio-status" role="status">Choose either sound or play both together.</p>
+        </fieldset>
+
+        <section aria-labelledby="progress-title">
+          <h2 id="progress-title">Your progress</h2>
+          <div class="stats"><strong id="level">Level 1</strong><span id="xp">0 XP</span></div>
+          <progress id="progress" aria-label="Progress toward the next level" value="0" max="2"></progress>
+          <p class="hint" id="unlock"></p>
+          <p class="hint" id="sessions"></p>
+          <p class="hint" id="storage-status" role="status"></p>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
