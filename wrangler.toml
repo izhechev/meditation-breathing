@@ -1,0 +1,9 @@
+name = "meditation-breathing"
+compatibility_date = "2026-12-12"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "meditation-progress"
+database_id = "c0a4d785-b101-47fa-82c3-132f38b14be0"
+migrations_dir = "migrations"
